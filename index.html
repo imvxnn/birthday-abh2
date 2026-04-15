@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Abhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-dark: #10131f;
+      --text: #ffffff;
+      --soft-text: rgba(255,255,255,0.88);
+      --accent: #ffd6a5;
+      --paper: rgba(255, 248, 239, 0.98);
+      --paper-text: #5a433b;
+      --shadow: 0 10px 30px rgba(0,0,0,0.22);
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      background: var(--bg-dark);
+    }
+
+    body {
+      position: relative;
+    }
+
+    .page {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      transition: opacity 0.9s ease, visibility 0.9s ease, transform 0.9s ease;
+    }
+
+    .hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.02);
+    }
+
+    /* PAGE 1 */
+    .intro {
+      background:
+        radial-gradient(circle at top left, rgba(255, 206, 168, 0.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(255, 175, 204, 0.18), transparent 26%),
+        radial-gradient(circle at bottom center, rgba(255, 240, 210, 0.12), transparent 30%),
+        linear-gradient(180deg, #1d2234 0%, #2f2843 40%, #4f3650 70%, #7d4d53 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .intro-card {
+      position: relative;
+      width: min(92vw, 430px);
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 28px;
+      padding: 28px 22px 34px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+      z-index: 4;
+    }
+
+    .mini-note {
+      width: 72px;
+      height: 52px;
+      margin: 0 auto 18px;
+      position: relative;
+      animation: floaty 3s ease-in-out infinite;
+    }
+
+    .mini-note .env-base {
+      position: absolute;
+      inset: 0;
+      background: #f5ede3;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+
+    .mini-note .env-flap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      margin: auto;
+      width: 100%;
+      height: 60%;
+      background: #eadbc9;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-radius: 10px 10px 0 0;
+    }
+
+    .mini-note .env-seal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      transform: translate(-50%, -30%);
+      border-radius: 50%;
+      background: #e6a4a4;
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.2);
+    }
+
+    .intro h1 {
+      font-size: clamp(2rem, 8vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .intro p {
+      font-size: clamp(1rem, 3.6vw, 1.08rem);
+      line-height: 1.6;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 22px;
+    }
+
+    .intro .small {
+      font-size: 0.94rem;
+      opacity: 0.84;
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+
+    .celebrate-wrap {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .envelope-button {
+      position: relative;
+      width: 170px;
+      height: 112px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      appearance: none;
+    }
+
+    .envelope-button:active {
+      transform: scale(0.98);
+    }
+
+    .envelope-base {
+      position: absolute;
+      inset: 0;
+      background: #f8efe6;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.14);
+    }
+
+    .envelope-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 56%;
+      background: #efdccc;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-radius: 18px 18px 0 0;
+    }
+
+    .envelope-letter {
+      position: absolute;
+      left: 50%;
+      top: 18px;
+      transform: translateX(-50%);
+      width: 118px;
+      height: 70px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8a5d55;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .envelope-seal {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e8a6a6;
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.28);
+      z-index: 3;
+    }
+
+    .hint-arrow {
+      position: absolute;
+      right: -10px;
+      top: -4px;
+      font-size: 1.5rem;
+      color: rgba(255,255,255,0.9);
+      animation: nudge 1.4s ease-in-out infinite;
+    }
+
+    @keyframes nudge {
+      0%, 100% { transform: translateX(0); opacity: 0.7; }
+      50% { transform: translateX(8px); opacity: 1; }
+    }
+
+    .balloon-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -140px;
+      width: 52px;
+      height: 68px;
+      border-radius: 50% 50% 45% 45%;
+      opacity: 0.9;
+      animation: balloonRise linear infinite;
+      box-shadow: inset -8px -10px 14px rgba(0,0,0,0.08);
+    }
+
+    .balloon::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 8px;
+      background: inherit;
+      clip-path: polygon(50% 100%, 0 0, 100% 0);
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: 1.5px;
+      height: 95px;
+      background: rgba(255,255,255,0.5);
+      transform: translateX(-50%);
+    }
+
+    @keyframes balloonRise {
+      0% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(-55vh) translateX(10px); }
+      100% { transform: translateY(-120vh) translateX(-8px); }
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* PAGE 2 */
+    .scene {
+      background:
+        radial-gradient(circle at 80% 18%, rgba(255, 220, 160, 0.95) 0, rgba(255, 200, 120, 0.55) 12%, rgba(255, 175, 110, 0.18) 22%, transparent 30%),
+        radial-gradient(circle at 70% 26%, rgba(255, 146, 92, 0.22), transparent 18%),
+        linear-gradient(
+          to bottom,
+          #25345e 0%,
+          #3d4d83 16%,
+          #7f6ca8 31%,
+          #cc7c73 53%,
+          #ef9f69 68%,
+          #f7c48a 82%,
+          #fde4bb 100%
+        );
+      position: relative;
+    }
+
+    .sun-haze {
+      position: absolute;
+      right: 8%;
+      top: 11%;
+      width: 34vw;
+      height: 34vw;
+      max-width: 240px;
+      max-height: 240px;
+      min-width: 120px;
+      min-height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,244,210,0.9) 0%, rgba(255,209,138,0.7) 30%, rgba(255,163,97,0.25) 60%, transparent 76%);
+      filter: blur(4px);
+      z-index: 1;
+      animation: sunGlow 5s ease-in-out infinite;
+    }
+
+    @keyframes sunGlow {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255,255,255,0.18);
+      border-radius: 100px;
+      filter: blur(1px);
+      z-index: 2;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .cloud.c1 {
+      width: 110px;
+      height: 28px;
+      top: 16%;
+      left: 8%;
+      animation: cloudMove 20s linear infinite;
+    }
+
+    .cloud.c1::before {
+      width: 36px;
+      height: 36px;
+      left: 12px;
+      top: -14px;
+    }
+
+    .cloud.c1::after {
+      width: 42px;
+      height: 42px;
+      right: 16px;
+      top: -18px;
+    }
+
+    .cloud.c2 {
+      width: 90px;
+      height: 24px;
+      top: 25%;
+      left: 66%;
+      opacity: 0.7;
+      animation: cloudMove 26s linear infinite;
+    }
+
+    .cloud.c2::before {
+      width: 32px;
+      height: 32px;
+      left: 8px;
+      top: -12px;
+    }
+
+    .cloud.c2::after {
+      width: 38px;
+      height: 38px;
+      right: 10px;
+      top: -16px;
+    }
+
+    @keyframes cloudMove {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(16px); }
+      100% { transform: translateX(0); }
+    }
+
+    .mountain {
+      position: absolute;
+      bottom: 23%;
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      z-index: 4;
+    }
+
+    .m1 {
+      width: 62vw;
+      height: 28vh;
+      left: -10%;
+      background: linear-gradient(to top, #55405d, #736181);
+      opacity: 0.95;
+    }
+
+    .m2 {
+      width: 54vw;
+      height: 24vh;
+      left: 22%;
+      background: linear-gradient(to top, #6b536b, #8b7190);
+      opacity: 0.92;
+    }
+
+    .m3 {
+      width: 56vw;
+      height: 26vh;
+      right: -8%;
+      background: linear-gradient(to top, #4f3a53, #72596e);
+      opacity: 0.96;
+    }
+
+    .far-ground {
+      position: absolute;
+      bottom: 19%;
+      width: 100%;
+      height: 9%;
+      background: linear-gradient(to top, rgba(64,65,65,0.18), rgba(98,84,72,0.3));
+      z-index: 5;
+    }
+
+    .ground {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 24%;
+      background: linear-gradient(to top, #1f1518 0%, #34232a 52%, #544038 100%);
+      z-index: 8;
+    }
+
+    .road {
+      position: absolute;
+      left: -5%;
+      bottom: 11.4%;
+      width: 110%;
+      height: 42px;
+      border-radius: 40px;
+      background: linear-gradient(to bottom, #312b31, #1c171b);
+      z-index: 10;
+      box-shadow: inset 0 5px 8px rgba(255,255,255,0.05);
+    }
+
+    .road::after {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 50%;
+      height: 3px;
+      transform: translateY(-50%);
+      background: repeating-linear-gradient(
+        to right,
+        rgba(255,235,205,0.7) 0 22px,
+        transparent 22px 42px
+      );
+      opacity: 0.65;
+    }
+
+    /* MESSAGE CARD - OFF TO THE TOP RIGHT SO IT DOESN'T BLOCK THE ANIMATION */
+    .message-note {
+      position: absolute;
+      top: 6%;
+      right: 4%;
+      width: min(34vw, 320px);
+      min-width: 220px;
+      background: rgba(255, 248, 239, 0.96);
+      color: var(--paper-text);
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+      z-index: 30;
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      pointer-events: none;
+    }
+
+    .message-note.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .message-note h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      font-weight: 700;
+      color: #6d4f46;
+    }
+
+    .message-note .script {
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      line-height: 1.28;
+      color: #7b5b52;
+    }
+
+    /* TREE - BIGGER AND MORE VISIBLE */
+    .tree {
+      position: absolute;
+      left: 4%;
+      bottom: 18%;
+      width: 40vw;
+      max-width: 300px;
+      height: 61vh;
+      min-height: 360px;
+      z-index: 14;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.18));
+    }
+
+    .trunk {
+      position: absolute;
+      bottom: 0;
+      left: 48%;
+      width: 12%;
+      height: 54%;
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom, #9a6244, #5f3528);
+      border-radius: 22px;
+      box-shadow: inset -6px 0 8px rgba(0,0,0,0.14);
+    }
+
+    .branch {
+      position: absolute;
+      height: 10px;
+      background: #7b4a37;
+      border-radius: 12px;
+      transform-origin: left center;
+      box-shadow: inset 0 -1px 2px rgba(0,0,0,0.08);
+    }
+
+    .b1 { width: 38%; left: 48%; bottom: 34%; transform: rotate(-34deg); }
+    .b2 { width: 33%; left: 39%; bottom: 42%; transform: rotate(-148deg); }
+    .b3 { width: 30%; left: 49%; bottom: 50%; transform: rotate(-8deg); }
+    .b4 { width: 25%; left: 40%; bottom: 57%; transform: rotate(-164deg); }
+    .b5 { width: 26%; left: 49%; bottom: 61%; transform: rotate(-30deg); }
+    .b6 { width: 22%; left: 43%; bottom: 67%; transform: rotate(-152deg); }
+
+    .heart-canopy {
+      position: absolute;
+      left: 50%;
+      bottom: 33%;
+      width: 84%;
+      height: 62%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .heart {
+      --size: 18px;
+      position: absolute;
+      width: var(--size);
+      height: var(--size);
+      transform: rotate(-45deg);
+      animation: heartSway 4s ease-in-out infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .heart::before {
+      top: calc(var(--size) * -0.5);
+      left: 0;
+    }
+
+    .heart::after {
+      left: calc(var(--size) * 0.5);
+      top: 0;
+    }
+
+    @keyframes heartSway {
+      0%, 100% { transform: rotate(-45deg) translateY(0px); }
+      50% { transform: rotate(-45deg) translateY(-4px); }
+    }
+
+    .falling-hearts,
+    .confetti-layer,
+    .leaf-ground {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .falling-hearts {
+      z-index: 13;
+    }
+
+    .leaf-ground {
+      z-index: 11;
+    }
+
+    .fall-heart {
+      position: absolute;
+      top: -30px;
+      font-size: 16px;
+      opacity: 0.95;
+      animation-name: fallHeart;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.12));
+    }
+
+    @keyframes fallHeart {
+      0% {
+        transform: translateY(-8vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      8% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(86vh) translateX(42px) rotate(310deg);
+        opacity: 0;
+      }
+    }
+
+    .ground-heart {
+      position: absolute;
+      font-size: 14px;
+      opacity: 0.72;
+      transform: rotate(var(--r));
+    }
+
+    .confetti-layer {
+      z-index: 18;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .confetti-layer.active {
+      opacity: 1;
+    }
+
+    .confetti {
+      position: absolute;
+      top: -20px;
+      width: 7px;
+      height: 14px;
+      border-radius: 2px;
+      opacity: 0.9;
+      animation: confettiFall linear infinite;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-12vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) translateX(36px) rotate(700deg);
+        opacity: 0;
+      }
+    }
+
+    /* BIKE */
+    .bike-wrap {
+      position: absolute;
+      left: -260px;
+      bottom: 10.7%;
+      width: 250px;
+      height: 130px;
+      z-index: 20;
+    }
+
+    .bike-wrap.ride-in {
+      animation: rideAcrossStop 7.5s ease-out forwards;
+    }
+
+    @keyframes rideAcrossStop {
+      0% { left: -260px; }
+      78% { left: calc(50% - 110px); }
+      100% { left: calc(50% - 110px); }
+    }
+
+    .bike {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .wheel {
+      position: absolute;
+      bottom: 6px;
+      width: 48px;
+      height: 48px;
+      border: 4px solid #1d1d1d;
+      border-radius: 50%;
+      background: transparent;
+      animation: spin 0.9s linear infinite;
+    }
+
+    .bike-wrap.stopped .wheel {
+      animation-play-state: paused;
+    }
+
+    .wheel.left { left: 35px; }
+    .wheel.right { right: 26px; }
+
+    .wheel::before,
+    .wheel::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      background: #222;
+      transform: translate(-50%, -50%);
+    }
+
+    .wheel::before {
+      width: 2px;
+      height: 100%;
+    }
+
+    .wheel::after {
+      width: 100%;
+      height: 2px;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .bike-part {
+      position: absolute;
+      background: #151515;
+      border-radius: 8px;
+      transform-origin: left center;
+    }
+
+    .bike-body {
+      width: 70px;
+      height: 8px;
+      left: 72px;
+      bottom: 44px;
+      transform: rotate(-8deg);
+      background: #242424;
+    }
+
+    .bike-front {
+      width: 46px;
+      height: 6px;
+      left: 128px;
+      bottom: 46px;
+      transform: rotate(-36deg);
+    }
+
+    .bike-back {
+      width: 42px;
+      height: 6px;
+      left: 54px;
+      bottom: 46px;
+      transform: rotate(30deg);
+    }
+
+    .bike-seat {
+      width: 24px;
+      height: 7px;
+      left: 98px;
+      bottom: 62px;
+      background: #1b1b1b;
+    }
+
+    .bike-handle {
+      width: 18px;
+      height: 5px;
+      left: 151px;
+      bottom: 69px;
+      transform: rotate(-22deg);
+    }
+
+    .bike-engine {
+      position: absolute;
+      width: 24px;
+      height: 16px;
+      left: 102px;
+      bottom: 33px;
+      border-radius: 6px;
+      background: #2d2d2d;
+    }
+
+    .bike-exhaust {
+      width: 36px;
+      height: 5px;
+      left: 56px;
+      bottom: 28px;
+      transform: rotate(8deg);
+      background: #525252;
+    }
+
+    .rider-head {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff5eb;
+      border: 2px solid rgba(0,0,0,0.08);
+      left: 116px;
+      bottom: 86px;
+      z-index: 2;
+    }
+
+    .rider-body,
+    .rider-arm,
+    .rider-leg {
+      position: absolute;
+      border-radius: 12px;
+      transform-origin: left center;
+    }
+
+    .rider-body {
+      width: 34px;
+      height: 10px;
+      left: 108px;
+      bottom: 68px;
+      background: #fafafa;
+      transform: rotate(30deg);
+    }
+
+    .rider-arm {
+      width: 28px;
+      height: 7px;
+      left: 127px;
+      bottom: 68px;
+      background: #f8f8f8;
+      transform: rotate(8deg);
+    }
+
+    .bike-wrap.waving .rider-arm {
+      animation: wave 0.9s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(8deg); }
+      50% { transform: rotate(-20deg); }
+    }
+
+    .rider-leg.one,
+    .rider-leg.two {
+      width: 28px;
+      height: 8px;
+      left: 106px;
+      bottom: 43px;
+      background: #ffffff;
+    }
+
+    .rider-leg.one {
+      transform: rotate(32deg);
+      animation: pedal1 0.8s linear infinite;
+    }
+
+    .rider-leg.two {
+      transform: rotate(-24deg);
+      animation: pedal2 0.8s linear infinite;
+    }
+
+    .bike-wrap.stopped .rider-leg.one,
+    .bike-wrap.stopped .rider-leg.two {
+      animation-play-state: paused;
+    }
+
+    @keyframes pedal1 {
+      0%, 100% { transform: rotate(32deg); }
+      50% { transform: rotate(-22deg); }
+    }
+
+    @keyframes pedal2 {
+      0%, 100% { transform: rotate(-22deg); }
+      50% { transform: rotate(32deg); }
+    }
+
+    /* TAPPABLE HAND ENVELOPE */
+    .hand-envelope {
+      position: absolute;
+      left: 147px;
+      bottom: 60px;
+      width: 44px;
+      height: 30px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: none;
+      z-index: 6;
+      transform-origin: center;
+    }
+
+    .bike-wrap.ready .hand-envelope {
+      display: block;
+      animation: beat 1s ease-in-out infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      20% { transform: scale(1.08); }
+      40% { transform: scale(0.98); }
+      60% { transform: scale(1.12); }
+      80% { transform: scale(1); }
+    }
+
+    .hand-envelope .body {
+      position: absolute;
+      inset: 0;
+      background: #f7efe6;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.14);
+    }
+
+    .hand-envelope .flap {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 58%;
+      background: #eadbc9;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.45s ease;
+      border-radius: 8px 8px 0 0;
+      z-index: 2;
+    }
+
+    .hand-envelope .seal {
+      position: absolute;
+      left: 50%;
+      bottom: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e7aaaa;
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+
+    .hand-envelope .paper {
+      position: absolute;
+      left: 50%;
+      bottom: 4px;
+      width: 28px;
+      height: 20px;
+      background: white;
+      border-radius: 5px;
+      transform: translateX(-50%);
+      transition: transform 0.45s ease;
+      z-index: 1;
+    }
+
+    .hand-envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .hand-envelope.open .paper {
+      transform: translateX(-50%) translateY(-9px);
+    }
+
+    .tap-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 100%;
+      transform: translateX(-50%);
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      color: #fff;
+      white-space: nowrap;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .bike-wrap.ready .tap-hint {
+      opacity: 1;
+    }
+
+    .footer-note {
+      position: absolute;
+      left: 50%;
+      bottom: 2.4%;
+      transform: translateX(-50%);
+      width: 94%;
+      text-align: center;
+      color: rgba(255,255,255,0.96);
+      z-index: 22;
+      font-size: clamp(0.9rem, 3.1vw, 1.08rem);
+      letter-spacing: 0.02em;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.24);
+      pointer-events: none;
+    }
+
+    @media (max-width: 700px) {
+      .message-note {
+        top: 4%;
+        right: 50%;
+        transform: translate(50%, 18px) scale(0.96);
+        width: min(88vw, 320px);
+      }
+
+      .message-note.show {
+        transform: translate(50%, 0) scale(1);
+      }
+
+      .tree {
+        left: 1%;
+        width: 45vw;
+        height: 54vh;
+        min-height: 315px;
+      }
+
+      .bike-wrap {
+        width: 215px;
+        height: 116px;
+        bottom: 11.1%;
+      }
+
+      .road {
+        height: 36px;
+        bottom: 11.2%;
+      }
+
+      .footer-note {
+        bottom: 2%;
+      }
+
+      .hand-envelope {
+        left: 137px;
+        bottom: 57px;
+        width: 40px;
+        height: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- PAGE 1 -->
+  <section class="page intro" id="page1">
+    <div class="balloon-layer" id="balloonLayer"></div>
+
+    <div class="intro-card">
+      <div class="mini-note">
+        <div class="env-base"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal"></div>
+      </div>
+
+      <h1>hi abhi</h1>
+      <p>tap this — it won’t bite :)</p>
+
+      <div class="celebrate-wrap">
+        <button class="envelope-button" id="openBtn" aria-label="Celebrate">
+          <div class="envelope-base"></div>
+          <div class="envelope-top"></div>
+          <div class="envelope-letter">Celebrate</div>
+          <div class="envelope-seal"></div>
+        </button>
+        <div class="hint-arrow">→</div>
+      </div>
+
+      <p class="small">just a tiny thing i made for you</p>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page scene hidden" id="page2">
+    <div class="sun-haze"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+
+    <!-- Hidden note appears only after tapping the envelope -->
+    <div class="message-note" id="messageNote">
+      <h2>Happy Birthday Abhi</h2>
+      <div class="script">
+        you’re not alone, and you never have to be.
+        <br>
+        I’m always here for you and our shame wall.
+      </div>
+    </div>
+
+    <div class="mountain m1"></div>
+    <div class="mountain m2"></div>
+    <div class="mountain m3"></div>
+    <div class="far-ground"></div>
+
+    <div class="tree">
+      <div class="trunk"></div>
+      <div class="branch b1"></div>
+      <div class="branch b2"></div>
+      <div class="branch b3"></div>
+      <div class="branch b4"></div>
+      <div class="branch b5"></div>
+      <div class="branch b6"></div>
+      <div class="heart-canopy" id="heartCanopy"></div>
+    </div>
+
+    <div class="leaf-ground" id="leafGround"></div>
+    <div class="falling-hearts" id="fallingHearts"></div>
+    <div class="confetti-layer" id="confettiLayer"></div>
+
+    <div class="ground"></div>
+    <div class="road"></div>
+
+    <div class="bike-wrap" id="bikeWrap">
+      <div class="bike">
+        <div class="wheel left"></div>
+        <div class="wheel right"></div>
+
+        <div class="bike-part bike-body"></div>
+        <div class="bike-part bike-front"></div>
+        <div class="bike-part bike-back"></div>
+        <div class="bike-part bike-seat"></div>
+        <div class="bike-part bike-handle"></div>
+        <div class="bike-engine"></div>
+        <div class="bike-part bike-exhaust"></div>
+
+        <div class="rider-head"></div>
+        <div class="rider-body"></div>
+        <div class="rider-arm"></div>
+        <div class="rider-leg one"></div>
+        <div class="rider-leg two"></div>
+
+        <button class="hand-envelope" id="bikeEnvelope" aria-label="Open birthday letter">
+          <span class="tap-hint">tap the envelope</span>
+          <span class="body"></span>
+          <span class="paper"></span>
+          <span class="flap"></span>
+          <span class="seal"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Ride into your new year like the sunset belongs to you
+    </div>
+  </section>
+
+  <script>
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const openBtn = document.getElementById("openBtn");
+
+    const balloonLayer = document.getElementById("balloonLayer");
+    const heartCanopy = document.getElementById("heartCanopy");
+    const fallingHearts = document.getElementById("fallingHearts");
+    const confettiLayer = document.getElementById("confettiLayer");
+    const leafGround = document.getElementById("leafGround");
+
+    const bikeWrap = document.getElementById("bikeWrap");
+    const bikeEnvelope = document.getElementById("bikeEnvelope");
+    const messageNote = document.getElementById("messageNote");
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    const balloonColors = [
+      "#ffd6a5", "#ffb4a2", "#ffc8dd", "#cdb4db", "#a2d2ff", "#f9dcc4"
+    ];
+
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement("div");
+      b.className = "balloon";
+      b.style.left = random(2, 95) + "%";
+      b.style.width = random(36, 58) + "px";
+      b.style.height = random(48, 76) + "px";
+      b.style.background = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+      b.style.animationDuration = random(9, 16) + "s";
+      b.style.animationDelay = random(0, 8) + "s";
+      b.style.opacity = random(0.72, 0.96);
+      balloonLayer.appendChild(b);
+    }
+
+    const heartColors = [
+      "#ff4d6d", "#ff758f", "#ff8fab", "#ffb3c6",
+      "#f4978e", "#f9c74f", "#ffcad4", "#f28482", "#f6bd60"
+    ];
+
+    for (let i = 0; i < 72; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      const size = random(10, 22);
+      heart.style.setProperty("--size", size + "px");
+      heart.style.left = random(6, 84) + "%";
+      heart.style.top = random(2, 82) + "%";
+      heart.style.background = heartColors[Math.floor(Math.random() * heartColors.length)];
+      heart.style.opacity = random(0.82, 1);
+      heart.style.animationDelay = random(0, 3) + "s";
+      heartCanopy.appendChild(heart);
+    }
+
+    const fallSymbols = ["❤", "💖", "💗", "💕"];
+    for (let i = 0; i < 28; i++) {
+      const h = document.createElement("div");
+      h.className = "fall-heart";
+      h.textContent = fallSymbols[Math.floor(Math.random() * fallSymbols.length)];
+      h.style.left = random(8, 42) + "%";
+      h.style.fontSize = random(12, 22) + "px";
+      h.style.animationDuration = random(7, 13) + "s";
+      h.style.animationDelay = random(0, 8) + "s";
+      fallingHearts.appendChild(h);
+    }
+
+    for (let i = 0; i < 22; i++) {
+      const g = document.createElement("div");
+      g.className = "ground-heart";
+      g.textContent = fallSymbols[Math.floor(Math.random() * fallSymbols.length)];
+      g.style.left = random(4, 62) + "%";
+      g.style.bottom = random(6, 18) + "%";
+      g.style.setProperty("--r", random(-40, 35) + "deg");
+      g.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+      g.style.fontSize = random(10, 18) + "px";
+      leafGround.appendChild(g);
+    }
+
+    const confettiColors = ["#ffd166", "#ff99c8", "#ffffff", "#f4978e", "#cdb4db", "#a2d2ff"];
+    for (let i = 0; i < 65; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = random(0, 100) + "%";
+      c.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+      c.style.animationDuration = random(5, 10) + "s";
+      c.style.animationDelay = random(0, 7) + "s";
+      c.style.transform = `rotate(${random(0, 360)}deg)`;
+      confettiLayer.appendChild(c);
+    }
+
+    openBtn.addEventListener("click", () => {
+      page1.classList.add("hidden");
+      page2.classList.remove("hidden");
+
+      bikeWrap.classList.add("ride-in");
+
+      // Stop + wave + show tappable envelope
+      setTimeout(() => {
+        bikeWrap.classList.add("stopped", "waving", "ready");
+      }, 7600);
+    });
+
+    bikeEnvelope.addEventListener("click", () => {
+      bikeEnvelope.classList.add("open");
+      messageNote.classList.add("show");
+      confettiLayer.classList.add("active");
+    });
+  </script>
+</body>
+</html>
